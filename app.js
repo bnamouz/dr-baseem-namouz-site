@@ -16,7 +16,7 @@
       if(local){u.searchParams.delete('lang');a.href=local+u.search+u.hash;}
       else if(/\.html$/.test(u.pathname)){u.searchParams.set('lang',language);a.href=u.pathname+u.search+u.hash;}
       return;}
-    if(u.origin==='https://magic-kids-hub.baseem-n.chatgpt.site'||(['https://app.magickidsinstitute.com','https://magickids-panel.vercel.app'].includes(u.origin)&&(u.pathname.startsWith('/book/')||u.pathname==='/onboarding/public'||u.pathname==='/moxo'||u.pathname==='/treatments'))){u.searchParams.set('lang',language);a.href=u.href;}});}
+    if(u.origin==='https://magic-kids-hub.baseem-n.chatgpt.site'||(['https://app.magickidsinstitute.com','https://magickids-panel.vercel.app'].includes(u.origin)&&(u.pathname.startsWith('/book/')||u.pathname==='/onboarding/public'||u.pathname==='/moxo'||u.pathname==='/treatments'||u.pathname==='/pay'))){u.searchParams.set('lang',language);a.href=u.href;}});}
   function applyLanguage(lang){
     if(!translations[lang])return;
     language=lang;root.lang=lang;root.dir=lang==='en'?'ltr':'rtl';
@@ -131,8 +131,8 @@
   document.querySelectorAll('[data-class-entry]').forEach(a=>{a.href='https://app.magickidsinstitute.com/classes?lang='+lang;a.textContent=labels[lang];});
   const intro={he:'רשימות המתעניינים פתוחות לפי סוג החוג. כשקבוצה תיפתח נעדכן את ההורים להשלמת הרשמה. אין תשלום בשלב זה.',ar:'قوائم المهتمين مفتوحة حسب الدورة. عند افتتاح مجموعة نتواصل مع الأهل لإتمام التسجيل. لا يوجد دفع في هذه المرحلة.',en:'Open interest lists by class. Parents will be contacted when a group opens to complete registration. No payment at this stage.'};
   const treatmentIntro={he:'בחרו את סוג הטיפול והשאירו פרטים. הצוות יחזור לתיאום לפי התאמה וזמינות. הפנייה אינה קביעת תור.',ar:'اختاروا نوع العلاج واتركوا بياناتكم. يتواصل الفريق للتنسيق حسب الملاءمة والتوفر. الطلب ليس موعدًا مؤكدًا.',en:'Choose a treatment and leave your details. Staff will coordinate based on suitability and availability. A request is not a confirmed appointment.'};
-  document.querySelectorAll('[data-i18n="u.treatmentFlow"]').forEach(p=>p.textContent=treatmentIntro[lang]);
   if(document.body.dataset.page==='booking'){
+   document.querySelectorAll('[data-i18n="u.treatmentFlow"]').forEach(p=>p.textContent=treatmentIntro[lang]);
    const entry=document.querySelector('main [data-class-entry]');
    if(entry&&!entry.closest('[data-class-section]')){const section=document.createElement('section');section.className='section';section.setAttribute('data-class-section','');const wrap=document.createElement('div');wrap.className='wrap';const h=document.createElement('h2');h.setAttribute('data-class-heading','');const p=document.createElement('p');p.setAttribute('data-class-description','');const prior=entry.closest('section');wrap.append(h,p,entry);section.append(wrap);prior.after(section);}
   }
