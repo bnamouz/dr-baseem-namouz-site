@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://magickidsinstitute.com';
-const VERSION = '20261127-who-can-diagnose';
+const VERSION = '20261130-upay-copy';
 const ARTICLE = 'who-can-diagnose-adhd';
 const CHECK = process.argv.includes('--check');
 // Pages that get their own /he/ and /en/ address. Keep in sync with LOCAL_PAGES in app.js.
@@ -46,14 +46,14 @@ function literal(file, start, end) {
   return vm.runInNewContext('(' + source.slice(from + start.length, to) + ')');
 }
 const OVERRIDES = {
-  '*': Object.fromEntries(Object.entries(literal('app.js', 'const treatmentIntro=', ';\n')).map(([lang, text]) => [lang, { 'u.treatmentFlow': text }])),
+  booking: Object.fromEntries(Object.entries(literal('app.js', 'const treatmentIntro=', ';\n')).map(([lang, text]) => [lang, { 'u.treatmentFlow': text }])),
   'child-development': literal('development-flow.js', 'const copy=', '\n function render'),
   activities: Object.fromEntries(Object.entries(literal('app.js', 'const intro=', ';\n')).map(([lang, text]) => [lang, { 'u.treatmentFlow': text }])),
 };
 const ADULTS = literal('adults-link.js', '(function(){const t=', ';function render');
 const RX = literal('adults-link.js', 'const rx=', ';document.querySelectorAll');
 function words(page, lang, key) {
-  return OVERRIDES[page]?.[lang]?.[key] ?? OVERRIDES['*'][lang]?.[key] ?? T[lang]?.[key] ?? '';
+  return OVERRIDES[page]?.[lang]?.[key] ?? T[lang]?.[key] ?? '';
 }
 
 const escapeText = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -241,6 +241,7 @@ function render(page, lang, source) {
     })
     .replace(/(\s(?:href|src)=")([^"]*)(")/g, (all, a, value, b) => {
       let next = value;
+      if (a.includes('href') && /^https:\/\/app\.magickidsinstitute\.com\/pay\?lang=(ar|he|en)$/.test(next)) next = `https://app.magickidsinstitute.com/pay?lang=${lang}`;
       if (next && !/^(?:[a-z][a-z0-9+.-]*:|\/|#|\?)/i.test(next)) next = '/' + next; // page-relative → site-relative
       const link = /^\/(?:([a-z-]+)\.html)?([?#].*)?$/.exec(next);
       if (lang !== 'ar' && a.includes('href') && link && LOCALIZED.includes(link[1] || 'index')) next = `/${lang}/` + (link[1] ? link[1] + '.html' : '') + (link[2] || '');
