@@ -114,3 +114,8 @@ body[data-page="doctors"] .page-hero h1{font-size:clamp(2rem,4vw,3.25rem);text-w
 
 /* Primary appointment choices share one row on wide screens. */
 .booking-dialog{width:min(900px,calc(100% - 32px))}.booking-primary-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.booking-primary-row .button{height:100%}@media(max-width:680px){.booking-primary-row{grid-template-columns:1fr}}
+
+/* MOXO card on the home page: room between the price text, the two buttons and the note under them. */
+[data-page="index"] #moxo .card>p:first-child{margin-top:0}
+[data-page="index"] #moxo .card>.button{margin-top:14px;margin-inline-end:10px}
+[data-page="index"] #moxo .card>.fine{margin-top:20px;margin-bottom:0}
