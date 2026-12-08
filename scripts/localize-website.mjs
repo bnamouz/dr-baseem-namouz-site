@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://magickidsinstitute.com';
-const VERSION = '20261206-moxo-stages';
+const VERSION = '20261209-clinic-hours';
 const ARTICLE = 'who-can-diagnose-adhd';
 const CHECK = process.argv.includes('--check');
 // Pages that get their own /he/ and /en/ address. Keep in sync with LOCAL_PAGES in app.js.
@@ -96,7 +96,7 @@ const VERIFICATION = (read('site-config.js').match(/searchConsoleVerification:\s
 const BOOT = `<script data-lang-boot>(function(){var L=['he','ar','en'],d=document.documentElement,p=location.pathname,m=p.match(/^\\/(he|en)(?=\\/|$)/),s=new URLSearchParams(location.search),q=s.get('lang'),t=null,here=m?m[1]:'ar',l;try{t=localStorage.getItem('magic-language')}catch(e){}if(L.indexOf(q)<0)q=null;if(L.indexOf(t)<0)t=null;if(d.hasAttribute('data-localized')){l=q||(m?here:t)||'ar';if(l!==here){s.delete('lang');if(l==='ar')s.set('lang','ar');var f=p.replace(/^\\/(he|en)(?=\\/|$)/,'')||'/',qs=s.toString();try{localStorage.setItem('magic-language',l)}catch(e){}window.magicRedirecting=true;d.style.visibility='hidden';location.replace((l==='ar'?'':'/'+l)+f+(qs?'?'+qs:'')+location.hash)}}else l=q||(m?here:t)||'ar';d.lang=l;d.dir=l==='en'?'ltr':'rtl';window.magicLanguage=l})();</script>`;
 const BOOT_PATTERN = /<script(?: data-lang-boot)?>\(function\(\)\{var (?:q=new URLSearchParams\(location\.search\)\.get\('lang'\),l='ar'|L=\['he','ar','en'\])[\s\S]*?<\/script>/;
 
-const HOURS = [['Monday', '09:00', '16:00'], ['Tuesday', '16:00', '20:00'], ['Wednesday', '16:00', '20:00'], ['Thursday', '17:00', '20:00'], ['Friday', '09:30', '12:30'], ['Saturday', '09:30', '12:30']];
+const HOURS = [['Monday', '10:00', '15:30'], ['Tuesday', '16:00', '20:00'], ['Wednesday', '10:00', '13:30'], ['Thursday', '17:00', '20:00'], ['Friday', '09:30', '12:30'], ['Saturday', '09:30', '12:30']];
 HOURS.forEach(([, opens, closes], i) => {
   if (T.he[`booking.day${i + 2}_hours`] !== `${opens}–${closes}`) fail(`reception hours changed (booking.day${i + 2}_hours); update HOURS in scripts/localize-website.mjs`);
 });
