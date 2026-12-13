@@ -3,8 +3,37 @@ window.MAGIC_SITE = {
   hubPublic: false,
   hubOrigin: 'https://magic-kids-hub.baseem-n.chatgpt.site',
   email: 'magickids@magickidsinstitute.com',
-  // Timed pop-up shown once per visit when the website / installed app opens. Set enabled:false to stop it.
-  announcement: {
+  // Timed pop-up shown once per visit when the website / installed app opens. The first entry that is enabled
+  // and inside its dates is shown, so the Christmas set replaces the flu notice until 25.12 and the flu notice
+  // returns by itself afterwards. Set enabled:false to stop an entry.
+  announcements: [{
+    id: 'xmas-baby-set-2026',
+    enabled: true,
+    from: '2026-12-14',
+    until: '2026-12-25',
+    seconds: 8,
+    image: {
+      src: '/assets/my-first-christmas.gif?v=20261214',
+      poster: '/assets/my-first-christmas-poster.jpg?v=20261214',
+      width: 520,
+      height: 320,
+      alt: {
+        he: 'סט My First Christmas לתינוק: בגד גוף אדום עם סנטה, מכנסי פסים וכובע תואם',
+        ar: 'طقم My First Christmas للرضّع: بودي أحمر عليه بابا نويل، بنطال مخطّط وقبعة مطابقة',
+        en: 'My First Christmas baby set: red bodysuit with Santa, striped pants and a matching hat'
+      }
+    },
+    links: [
+      { href: 'https://app.magickidsinstitute.com/store/baby-christmas-set-70?lang={lang}', label: { he: 'מידה 70<small><bdi>0–6</bdi> חודשים</small>', ar: 'مقاس 70<small><bdi>0–6</bdi> أشهر</small>', en: 'Size 70<small>0–6 months</small>' } },
+      { href: 'https://app.magickidsinstitute.com/store/baby-christmas-set-80?lang={lang}', label: { he: 'מידה 80<small><bdi>6–12</bdi> חודשים</small>', ar: 'مقاس 80<small><bdi>6–12</bdi> شهرًا</small>', en: 'Size 80<small>6–12 months</small>' } },
+      { href: 'https://app.magickidsinstitute.com/store/baby-christmas-set-90?lang={lang}', label: { he: 'מידה 90<small><bdi>12–18</bdi> חודשים</small>', ar: 'مقاس 90<small><bdi>12–18</bdi> شهرًا</small>', en: 'Size 90<small>12–18 months</small>' } }
+    ],
+    text: {
+      he: { badge: 'חדש בחנות MKS', title: 'הו הו הו, סנטה אחד לא הספיק', body: 'סט My First Christmas לתינוקות, 3 חלקים: בגד גוף אדום עם סנטה, מכנסי פסים עם עוד סנטה וכובע תואם. 60 ₪, במשלוח בתוספת 20 ₪. הזחילה באחריות התינוק.', pick: 'בחרו מידה:', close: 'סגירה' },
+      ar: { badge: 'جديد في متجر MKS', title: 'هو هو هو، بابا نويل واحد لا يكفي', body: 'طقم My First Christmas للرضّع، 3 قطع: بودي أحمر عليه بابا نويل، بنطال مخطّط عليه بابا نويل آخر وقبعة مطابقة. 60 ₪، بالتوصيل مع إضافة 20 ₪. الحَبْو على مسؤولية الطفل.', pick: 'اختاروا المقاس:', close: 'إغلاق' },
+      en: { badge: 'New at the MKS store', title: 'Ho ho ho. One Santa was not enough', body: 'The My First Christmas baby set, 3 pieces: a red bodysuit with Santa, striped pants with another Santa and a matching hat. ₪60, delivery only (+₪20). Crawling is the baby\'s job.', pick: 'Pick a size:', close: 'Close' }
+    }
+  }, {
     id: 'flu-2026',
     enabled: true,
     from: '2026-10-24',
@@ -16,7 +45,7 @@ window.MAGIC_SITE = {
       ar: { badge: 'جديد في عيادة الأطفال', title: 'بدأت تطعيمات الإنفلونزا', body: 'افتُتح موسم تطعيم الإنفلونزا في عيادة الأطفال عند د. بسيم نموز. احجزوا موعدًا لتطعيم طفلكم بضغطة واحدة – الزيارة قصيرة وتتم في توفيق زياد 21، شفاعمرو.', button: 'لحجز موعد لتطعيم الإنفلونزا', close: 'إغلاق' },
       en: { badge: 'New at the pediatric clinic', title: 'Flu vaccinations have started', body: 'Flu season vaccinations are open at Dr. Baseem Namouz\'s pediatric clinic. Book your child\'s shot in one click – a short visit at 21 Tawfiq Ziad St., Shefa-Amr.', button: 'Book a flu vaccination', close: 'Close' }
     }
-  },
+  }],
   season: {
     id: 'halloween-2026',
     theme: 'halloween',
