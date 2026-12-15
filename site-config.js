@@ -4,13 +4,15 @@ window.MAGIC_SITE = {
   hubOrigin: 'https://magic-kids-hub.baseem-n.chatgpt.site',
   email: 'magickids@magickidsinstitute.com',
   // Timed pop-up shown once per visit when the website / installed app opens. The first entry that is enabled
-  // and inside its dates is shown, so the Christmas set replaces the flu notice until 25.12 and the flu notice
-  // returns by itself afterwards. Set enabled:false to stop an entry.
+  // and inside its dates (and its optional daily `hours`, Israel time) is shown. The Christmas set is shown at
+  // night only, 21:00–08:00, until 25.12; during the day and afterwards the flu notice is shown instead.
+  // Set enabled:false to stop an entry.
   announcements: [{
     id: 'xmas-baby-set-2026',
     enabled: true,
     from: '2026-12-14',
     until: '2026-12-25',
+    hours: { from: '21:00', until: '08:00' },
     seconds: 8,
     image: {
       src: '/assets/my-first-christmas.gif?v=20261214',

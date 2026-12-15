@@ -1,7 +1,9 @@
 /* Timed announcement shown when the website or installed app opens.
    Configuration lives in site-config.js: window.MAGIC_SITE.announcements is a list and the first entry that is
    enabled and inside its from/until dates (Israel time) is the one shown; the single `announcement` object is
-   still accepted. Shown once per browser session, auto-closes after `seconds` (progress bar; pauses while
+   still accepted. Optional `hours` {from:'21:00', until:'08:00'} limits an entry to those hours of the day
+   (Israel time; the window may cross midnight) and outside them the next entry in the list gets its turn.
+   Shown once per browser session, auto-closes after `seconds` (progress bar; pauses while
    hovered/focused). Optional `image` {src, poster, width, height, alt} puts a picture or GIF on top of the card
    (visitors who ask for reduced motion get the still `poster`). Optional `links` [{href, label}] replaces the
    single button with several, introduced by text.pick; focus then goes to the card so that no choice looks
@@ -9,7 +11,9 @@
 (function(){
   var site=window.MAGIC_SITE||{},list=site.announcements||(site.announcement?[site.announcement]:[]),cfg=null;
   var today;try{today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch(_){today=new Date().toISOString().slice(0,10);}
-  for(var n=0;n<list.length;n++){var a=list[n];if(a&&a.enabled&&!(a.from&&today<a.from)&&!(a.until&&today>a.until)){cfg=a;break;}}
+  var now;try{now=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());}catch(_){var d=new Date();now=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+  function inHours(h){if(!h||!h.from||!h.until)return true;return h.from<=h.until?(now>=h.from&&now<h.until):(now>=h.from||now<h.until);}
+  for(var n=0;n<list.length;n++){var a=list[n];if(a&&a.enabled&&!(a.from&&today<a.from)&&!(a.until&&today>a.until)&&inHours(a.hours)){cfg=a;break;}}
   if(!cfg)return;
   var key='magic-announcement:'+cfg.id; try{if(sessionStorage.getItem(key))return;}catch(_){}
   var q=new URLSearchParams(location.search).get('lang'),lang=document.documentElement.lang||'ar';
