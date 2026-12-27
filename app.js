@@ -7,7 +7,7 @@
   let language=window.magicLanguage||'ar';
   const words=key=>translations[language]?.[key]||'';
   // Pages with their own /he/ and /en/ address. Keep in sync with LOCALIZED in scripts/localize-website.mjs.
-  const LOCAL_PAGES=new Set(['index','adhd','child-development','moxo-home','private-care','treatments','about','activities','recruit','booking','contact','workshop-register','doctors','who-can-diagnose-adhd','app','privacy','terms','accessibility']);
+  const LOCAL_PAGES=new Set(['index','adhd','child-development','moxo','moxo-home','private-care','treatments','about','activities','recruit','booking','contact','workshop-register','doctors','who-can-diagnose-adhd','app','privacy','terms','accessibility']);
   function localPath(pathname,lang){const m=/^\/(?:(?:he|en)\/)?(?:([a-z-]+)\.html)?$/.exec(pathname);if(!m||!LOCAL_PAGES.has(m[1]||'index'))return null;return (lang==='ar'?'/':'/'+lang+'/')+(m[1]?m[1]+'.html':'');}
   let installPrompt=null,installed=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   function updateInstallLabel(){document.querySelectorAll('[data-install]').forEach(b=>{b.disabled=installed;b.querySelector('[data-i18n]').textContent=words(installed?'u.installed':'u.install');});}

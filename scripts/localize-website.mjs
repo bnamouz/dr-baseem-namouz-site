@@ -19,16 +19,16 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://magickidsinstitute.com';
-const VERSION = '20261227-addresses';
+const VERSION = '20261227-moxo';
 const ARTICLE = 'who-can-diagnose-adhd';
 const CHECK = process.argv.includes('--check');
 // Pages that get their own /he/ and /en/ address. Keep in sync with LOCAL_PAGES in app.js.
-const LOCALIZED = ['index', 'adhd', 'child-development', 'moxo-home', 'private-care', 'treatments', 'about', 'activities', 'recruit', 'booking', 'contact', 'workshop-register', 'doctors', ARTICLE, 'app', 'privacy', 'terms', 'accessibility'];
+const LOCALIZED = ['index', 'adhd', 'child-development', 'moxo', 'moxo-home', 'private-care', 'treatments', 'about', 'activities', 'recruit', 'booking', 'contact', 'workshop-register', 'doctors', ARTICLE, 'app', 'privacy', 'terms', 'accessibility'];
 // Utility pages: one address, language switched in place by app.js.
 const IN_PLACE = ['404', 'offline', 'clinicflow'];
 const LANGS = ['ar', 'he', 'en'];
 // Pages with substantial content or structured-data changes, not just a shared asset version bump.
-const LAST_MODIFIED = { index: '2026-11-27', adhd: '2026-11-27', doctors: '2026-11-27', [ARTICLE]: '2026-11-27' };
+const LAST_MODIFIED = { index: '2026-11-27', adhd: '2026-11-27', doctors: '2026-11-27', moxo: '2026-12-27', [ARTICLE]: '2026-11-27' };
 const OG_LOCALE = { ar: 'ar_AR', he: 'he_IL', en: 'en_US' };
 const fail = message => { console.error('FAIL: ' + message); process.exit(1); };
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
@@ -179,6 +179,9 @@ function structuredData(page, lang, title, image) {
     addFaq('adhd.reach');
     graph = [faq(questions), institute, crumbs];
     if (page === 'doctors') graph.unshift(profile());
+  } else if (page === 'moxo') {
+    const questions = [1, 2, 3, 4, 5].map(i => question(words(page, lang, `mx.faq${i}_q`), words(page, lang, `mx.faq${i}_a`)));
+    graph = [institute, crumbs, faq(questions)];
   } else if (page === ARTICLE) {
     const url = pageUrl(page, lang);
     const article = {
