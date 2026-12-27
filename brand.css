@@ -122,8 +122,10 @@ body[data-page="doctors"] .page-hero h1{font-size:clamp(2rem,4vw,3.25rem);text-w
 
 .card>[data-i18n="contact.clinic_address"]{margin-top:20px}
 
-/* MOXO page: the price is the first thing to read in each price card. */
-[data-page="moxo"] .card h3{margin-top:0}
-[data-page="moxo"] .moxo-price{margin-block:.2em .5em;font-size:1.9rem;font-weight:800;line-height:1.2;color:var(--teal)}
-[data-page="moxo"] #price .fine{margin-top:18px}
-[data-page="moxo"] #diagnosis .actions{gap:14px 28px}
+/* MOXO and private-care pages: the price is the first thing to read in each price card. */
+:is([data-page="moxo"],[data-page="private-care"]) article.card h3{margin-top:0}
+article.card .price-value{margin-block:.2em .5em;font-size:1.9rem;font-weight:800;line-height:1.2;color:var(--teal)}
+:is([data-page="moxo"],[data-page="private-care"]) #price .fine{margin-top:18px}
+[data-page="moxo"] #diagnosis .actions,[data-page="private-care"] #included .actions{gap:14px 28px}
+[data-page="private-care"] #included .prose{margin-top:22px}
+@media(max-width:680px){:is([data-page="moxo"],[data-page="private-care"]) main>section{scroll-margin-top:50px}}
