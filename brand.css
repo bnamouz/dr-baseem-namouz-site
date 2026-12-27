@@ -121,3 +121,9 @@ body[data-page="doctors"] .page-hero h1{font-size:clamp(2rem,4vw,3.25rem);text-w
 [data-page="index"] #moxo .card>.fine{margin-top:20px;margin-bottom:0}
 
 .card>[data-i18n="contact.clinic_address"]{margin-top:20px}
+
+/* MOXO page: the price is the first thing to read in each price card. */
+[data-page="moxo"] .card h3{margin-top:0}
+[data-page="moxo"] .moxo-price{margin-block:.2em .5em;font-size:1.9rem;font-weight:800;line-height:1.2;color:var(--teal)}
+[data-page="moxo"] #price .fine{margin-top:18px}
+[data-page="moxo"] #diagnosis .actions{gap:14px 28px}

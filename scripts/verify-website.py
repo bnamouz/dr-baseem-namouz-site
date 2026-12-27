@@ -102,6 +102,15 @@ for page in local:
                 for suffix, expected in [('q', item['name']), ('a', item['acceptedAnswer']['text'])]:
                     match = re.search(fr'data-i18n="{re.escape(key)}_{suffix}"[^>]*>([^<]*)<', html)
                     assert match and unescape(match[1]) == expected, (name, 'FAQ text', key, suffix)
+        if page == 'moxo.html':
+            entities = {item['@type']: item for item in graphs[0]['@graph']}
+            assert len(unescape(title[1])) <= 60 and len(unescape(desc[1])) <= 160, (name, 'metadata length')
+            questions = entities['FAQPage']['mainEntity']
+            assert len(questions) == 5, (name, 'FAQ count')
+            for i, item in enumerate(questions, 1):
+                for suffix, expected in [('q', item['name']), ('a', item['acceptedAnswer']['text'])]:
+                    match = re.search(fr'data-i18n="mx\.faq{i}_{suffix}"[^>]*>([^<]*)<', html)
+                    assert match and unescape(match[1]) == expected, (name, 'FAQ text', i, suffix)
         if page == 'doctors.html':
             assert {'Physician', 'FAQPage', 'BreadcrumbList'} <= entities.keys(), (name, 'profile structured data')
             physician = entities['Physician']
