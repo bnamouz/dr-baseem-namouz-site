@@ -119,3 +119,5 @@ body[data-page="doctors"] .page-hero h1{font-size:clamp(2rem,4vw,3.25rem);text-w
 [data-page="index"] #moxo .card>p:first-child{margin-top:0}
 [data-page="index"] #moxo .card>.button{margin-top:14px;margin-inline-end:10px}
 [data-page="index"] #moxo .card>.fine{margin-top:20px;margin-bottom:0}
+
+.card>[data-i18n="contact.clinic_address"]{margin-top:20px}
